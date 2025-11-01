@@ -17,7 +17,14 @@
         </button> -->
         <div class='box'><h3>JS Slot</h3></div><div class='box1'><h3>Machine</h3></div>
         <button id="spinButton">Spin</button>
-        <div id="result"></div>
+        <div id="result">
+            <div class="reels">
+                <div class="reel-container"><div class="reel-symbols" id="reel1"></div></div>
+                <div class="reel-container"><div class="reel-symbols" id="reel2"></div></div>
+                <div class="reel-container"><div class="reel-symbols" id="reel3"></div></div>
+            </div>
+        </div>
+        <div id="winnings-result"></div>
         <div class="controls" id="controls">
             <label>
                 Bet Per Line: 
@@ -28,9 +35,50 @@
                 <input type="number" id="linesInput" min="1" max="3" value="3">
             </label>
             <p><strong>Balance:</strong> $<span id="balanceDisplay">100</span></p>
+            <p><strong>Points:</strong> <span id="pointsDisplay">0</span></p>
         </div>
         <div class="points">
             <h1 class="glow"> Points : 🍒: 2 | 🍋: 3 | 🍊: 4 | 🍉: 5 | 🍇: 10 | 🍀: 20</h1>
+        </div>
+        <button id="settingsButton">Settings</button>
+        <button id="bounceTablesButton">Bounce Tables</button>
+        <button id="leaderboardButton">Leaderboard</button>
+    </div>
+
+    <div id="leaderboardModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Leaderboard</h2>
+            <ol id="leaderboardList"></ol>
+        </div>
+    </div>
+
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content">
+            <h2>Game Over</h2>
+            <p>You've run out of balance.</p>
+            <button id="playAgainButton">Play Again</button>
+        </div>
+    </div>
+
+    <div id="bounceTablesModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Bounce Tables</h2>
+            <canvas id="bounceTablesCanvas" width="800" height="600"></canvas>
+            <button id="startBounceTablesButton">Start</button>
+            <p>Score: <span id="bounceTablesScore">0</span></p>
+        </div>
+    </div>
+
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Settings</h2>
+            <div class="settings-option">
+                <label for="darkModeToggle">Dark Mode</label>
+                <input type="checkbox" id="darkModeToggle">
+            </div>
         </div>
     </div>
     <script>
